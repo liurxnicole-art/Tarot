@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="星语塔罗：每日一牌、78 张韦特塔罗牌义与自主抽牌。一个安静的自我观察空间。">
+<title>星语塔罗 · 留一点时间给自己</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="userbar" class="userbar">
+ <button id="brand-home" class="brand" aria-label="星语塔罗首页"><span class="brand-mark" aria-hidden="true">✳</span><span>星语塔罗<small>留一点时间给自己</small></span></button>
+ <nav aria-label="主导航"><button id="nav-home" data-nav="home">首页</button><button id="nav-daily" data-nav="daily">每日一牌</button><button id="nav-library" data-nav="library">牌义图鉴</button><button id="btn-history" data-nav="history">记录</button></nav>
+ <button id="btn-user" class="profile"><span id="user-name">访客</span><span aria-hidden="true"> ⚙</span><span class="sr-only">打开设置</span></button>
+</header>
+<main>
+<section id="screen-menu" class="screen active">
+ <div class="home-hero">
+  <div class="hero-copy"><p class="date-line" id="menu-greet"></p><h1>抽一张牌，<br>给今天一点留白。</h1><p class="hero-desc">不急着寻找确定的答案。<br>从一张牌开始，换个角度看看当下。</p><div class="hero-actions"><button id="menu-daily" class="btn primary">抽取今日之牌</button><button id="menu-new" class="btn outline">带着问题抽牌</button></div><p class="quiet-note">不预言未来，只提供思考的线索。</p></div>
+  <div class="hero-art" aria-label="女祭司、太阳和正义韦特塔罗牌"><div class="art-circle"></div><img class="art-card art-left" src="images/2.jpg" alt="女祭司牌" width="500" height="859"><img class="art-card art-right" src="images/19.jpg" alt="太阳牌" width="500" height="854"><img class="art-card art-center" src="images/11.jpg" alt="正义牌" width="500" height="861"><span class="art-caption">一张牌，一个新的观察角度</span></div>
+ </div>
+ <div class="home-links"><button id="menu-library" class="library-entry"><span class="book-stack" aria-hidden="true">78</span><span><strong>78 张牌，慢慢读懂</strong><small>从大阿尔卡纳到四组小牌，查看每张牌的正逆位解释。</small><span class="text-link">了解详情</span></span><span class="entry-arrow" aria-hidden="true">↗</span></button><button id="menu-history" class="history-entry"><span class="entry-symbol" aria-hidden="true">◷</span><span><strong>留住你的每次思考</strong><small>回看抽牌记录，也看看自己的变化。</small><span class="text-link">查看记录</span></span></button></div>
+ <div class="home-bottom"><p>怎么开始？</p><span>想一件正在关心的事</span><span>选择牌阵，凭直觉选牌</span><span>读一读，也写下自己的感受</span></div>
+</section>
+<section id="screen-home" class="screen narrow">
+ <button class="back-link" data-home>‹ 返回首页</button><h1>带着问题抽牌</h1><p class="subtitle">问题越具体，越容易找到值得思考的线索。</p>
+ <label class="section-label" for="question">你想聊些什么？</label><textarea id="question" class="field question" maxlength="120" placeholder="例如：面对目前的工作安排，我可以先做些什么？"></textarea><div id="quick-q" class="quick"></div>
+ <label class="section-label" for="reading-topic">解读侧重点</label><select id="reading-topic" class="field topic-select"><option value="auto">根据问题自动判断</option><option value="work">工作与事业</option><option value="relationship">感情与关系</option><option value="study">学习与成长</option><option value="resources">金钱与资源</option><option value="self">日常与自我照顾</option><option value="general">综合指引</option></select>
+ <h2 class="section-label spread-label">选择牌阵</h2><div id="spread-list" class="spreads"></div><p class="inline-note">每次从完整 78 张牌中抽取，不重复。正逆位可在设置中调整。</p><div id="home-msg" class="msg" role="alert"></div><button id="btn-start" class="btn primary">洗牌，开始选择</button>
+</section>
+<section id="screen-select" class="screen">
+ <header class="bar"><button id="btn-back" class="back-link">‹ 结束本次抽牌</button><div id="select-hint" class="hint" aria-live="polite"></div><div id="slots" class="slots"></div></header><p id="select-question" class="q-show"></p><div id="table" class="table" aria-label="78张待选塔罗牌"></div><div class="select-footer"><button id="btn-reveal" class="btn primary" disabled>确认选择，进入翻牌</button></div>
+</section>
+<section id="screen-reveal" class="screen"><button class="back-link" data-home>‹ 返回首页（保留进度）</button><p id="reveal-question" class="q-show"></p><h1 id="reveal-title" class="section-title">依次翻开你的牌</h1><div id="result" class="spread-result"></div><div class="actions"><button id="btn-flip-all" class="btn outline">全部翻开</button><button id="btn-save" class="btn primary" disabled>保存这次抽牌</button></div><div id="reading-ready" class="reading-ready" hidden><p role="status">整组牌的线索已整理好</p><button id="btn-reading" class="text-link">往下看整组牌解读 <span aria-hidden="true">↓</span></button></div><section id="spread-reading" class="spread-reading" aria-label="整组牌解读" tabindex="-1" hidden></section></section>
+<section id="screen-daily" class="screen"><div class="page-heading"><div><p id="daily-date" class="date-line"></p><h1>每日一牌</h1><p class="subtitle">每天留几分钟，听听自己的想法。</p></div><span class="page-note">按设备本地日期更新</span></div><div id="daily-content" class="daily-content"></div></section>
+<section id="screen-library" class="screen"><div class="page-heading"><div><h1>78 张牌的故事</h1><p class="subtitle">认识图像里的象征，也认识不同角度的自己。</p></div><span class="page-note">22 张大牌 / 56 张小牌</span></div><div class="library-toolbar"><label class="search-label"><span class="sr-only">搜索牌名或关键词</span><input id="library-search" class="field" type="search" placeholder="搜索牌名或关键词…"></label><div id="library-filters" class="filters" aria-label="按类别筛选"></div></div><p id="library-count" class="library-count" aria-live="polite"></p><div id="library-grid" class="library-grid"></div></section>
+<section id="screen-history" class="screen narrow-wide"><button id="btn-history-top-back" class="back-link">‹ 返回</button><div class="page-heading"><div><h1>我的记录</h1><p id="history-count" class="subtitle"></p></div><button id="history-export" class="btn outline">导出记录</button></div><div id="history-list" class="history-list"></div><div class="actions"><button id="btn-history-back" class="btn outline">返回</button></div></section>
+<section id="screen-detail" class="screen"><button id="btn-detail-back" class="back-link">‹ 返回记录</button><p id="detail-question" class="q-show"></p><p id="detail-meta" class="subtitle center"></p><div id="detail-result" class="spread-result"></div><section id="detail-reading" class="spread-reading" aria-label="整组牌解读"></section><div class="actions"><button id="btn-detail-del" class="btn danger">删除此记录</button></div></section>
+<section id="screen-settings" class="screen narrow-wide"><button id="btn-settings-back" class="back-link">‹ 返回</button><h1>设置</h1><p class="subtitle">让这个小空间用起来更顺手。</p><div class="settings">
+ <section class="set-card"><h2>抽牌与显示</h2><label class="setting-row"><span><strong>包含逆位牌</strong><small>开启后，每张牌独立随机正位或逆位；不改变已抽结果。</small></span><input id="pref-reversals" type="checkbox" role="switch"></label><label class="setting-row"><span><strong>减少动画</strong><small>关闭发牌和翻牌过渡，系统减少动态效果设置同样生效。</small></span><input id="pref-motion" type="checkbox" role="switch"></label><label class="setting-row" for="pref-theme"><span><strong>外观</strong><small>只影响界面，不改变原始牌图。</small></span><select id="pref-theme"><option value="light">浅色</option><option value="dark">深色</option><option value="system">跟随系统</option></select></label><p id="pref-status" class="inline-note" aria-live="polite">设置自动保存在本设备。</p></section>
+ <section class="set-card"><h2>本地资料</h2><div class="set-row"><span>昵称</span><b id="set-nick"></b></div><div class="set-row"><span>创建时间</span><b id="set-created"></b></div><div class="set-row"><span>已保存抽牌</span><b id="set-count"></b></div><p class="inline-note">记录仅保存在当前浏览器，不会上传，也不会跨设备同步。本地资料不是云端账号，不应作为隐私隔离或安全登录使用。</p><button id="btn-auth-entry" class="btn outline flat">登录 / 创建本地资料</button><button id="btn-logout" class="btn outline flat">返回访客模式</button></section>
+ <form id="pwd-form" class="set-card" autocomplete="off"><h2>修改本地资料密码</h2><label for="pwd-old">当前密码</label><input id="pwd-old" class="field" type="password" autocomplete="current-password"><label for="pwd-new">新密码（至少 6 位）</label><input id="pwd-new" class="field" type="password" minlength="6" autocomplete="new-password"><label for="pwd-new2">再次输入新密码</label><input id="pwd-new2" class="field" type="password" autocomplete="new-password"><div id="pwd-msg" class="msg" role="alert"></div><button type="submit" class="btn outline">修改密码</button></form>
+ <section class="set-card"><h2>数据管理</h2><p class="inline-note">清除前建议先导出。删除不可恢复；清空抽牌历史不重置今天的每日牌。</p><div class="data-actions"><button id="btn-export" class="btn outline flat">导出当前资料记录</button><button id="btn-clear-history" class="btn danger flat">清空抽牌历史</button><button id="btn-clear-daily" class="btn danger flat">清除每日牌与日记</button><button id="btn-delete-account" class="btn danger flat">删除当前本地资料</button></div></section>
+ <section class="set-card about"><h2>关于星语塔罗</h2><p>78 张韦特塔罗牌义，正逆位各 3 个关键词。78 张牌图已齐全；星币王后与星币国王补入同系列韦特原版扫描图。</p><p>逆位不等于坏事，也可能提示内在感受、阻力或需要调整的方向。</p></section>
+</div></section>
+<section id="screen-auth" class="screen narrow"><button class="back-link" data-home>‹ 返回首页</button><h1>你的本地资料</h1><p class="subtitle">保存在这台设备上。无需登录，也可以使用全部抽牌功能。</p><div class="auth-card"><div class="tabs"><button id="tab-login" class="tab on">登录</button><button id="tab-register" class="tab">创建资料</button></div><form id="auth-form"><label for="auth-nick">昵称</label><input id="auth-nick" class="field" maxlength="20" autocomplete="username" required><label for="auth-pass">密码（至少 6 位）</label><input id="auth-pass" class="field" type="password" autocomplete="current-password" required><input id="auth-pass2" class="field hidden" type="password" aria-label="再次输入密码" placeholder="再次输入密码" autocomplete="new-password"><div id="auth-msg" class="msg" role="alert"></div><button id="btn-auth" type="submit" class="btn primary wide">登录</button></form></div></section>
+</main>
+<footer class="site-footer"><span>星语塔罗</span><p>牌是线索，选择始终在你手里。</p></footer>
+<dialog id="card-dialog" aria-labelledby="card-dialog-title"><button id="dialog-close" class="dialog-close" aria-label="关闭牌义详情">×</button><div id="card-dialog-content"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="cards.js"></script><script src="meanings.js"></script><script src="reading.js"></script><script src="app.js"></script>
+</body></html>
